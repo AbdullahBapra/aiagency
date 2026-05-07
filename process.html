@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Process — agentbuilders</title>
+<link rel="stylesheet" href="assets/site.css" />
+<style>
+  .phase {
+    display: grid; grid-template-columns: 280px 1fr 380px;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    padding: 64px 0;
+    align-items: start;
+  }
+  .phase:last-child { border-bottom: 1px solid var(--border); }
+  .phase .lhs { padding-right: 32px; }
+  .phase .ix { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--accent); }
+  .phase h2 { font-family: var(--serif); font-size: clamp(40px, 4.4vw, 64px); line-height: 1; margin-top: 14px; letter-spacing: -0.01em; }
+  .phase h3 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--text); text-transform: uppercase; margin-bottom: 14px; margin-top: 28px; }
+  .phase ul { list-style: none; }
+  .phase ul li { padding: 10px 0; border-bottom: 1px dashed var(--border); display: grid; grid-template-columns: 18px 1fr; gap: 12px; font-size: 14px; color: var(--text-dim); }
+  .phase ul li::before { content: '+'; color: var(--accent); font-family: var(--mono); }
+
+  .artifact {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    margin-bottom: 16px;
+  }
+  .artifact-body { padding: 18px; font-family: var(--mono); font-size: 12px; line-height: 1.7; color: var(--text-dim); }
+
+  .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); }
+  .principle {
+    padding: 36px 28px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    min-height: 240px;
+  }
+  .principle:nth-child(3n) { border-right: 0; }
+  .principle .num { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--accent); }
+  .principle h4 { font-family: var(--serif); font-size: 26px; line-height: 1.1; margin-top: 16px; letter-spacing: -0.01em; }
+  .principle p { font-size: 13px; line-height: 1.6; color: var(--text-dim); margin-top: 12px; }
+
+  @media (max-width: 1000px) {
+    .phase { grid-template-columns: 1fr; gap: 24px; }
+    .principle-grid { grid-template-columns: 1fr; }
+    .principle { border-right: 0; }
+  }
+</style>
+</head>
+<body data-ab-page="process">
+
+<div id="ab-nav"></div>
+
+<section class="page-intro">
+  <div class="container-wide">
+    <div class="page-intro-grid">
+      <div>
+        <span class="label">PROCESS</span>
+        <h1 class="h-display" style="margin-top:18px; max-width:14ch;">How we build.</h1>
+      </div>
+      <div>
+        <p class="body-lg">A reproducible four-phase process. Fixed-scope, weekly demos, no surprises. We move in 2-week sprints — most engagements complete in 4–10 weeks total.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline visual -->
+<section class="section-pad-sm">
+  <div class="container-wide">
+    <div class="panel" style="padding: 32px;">
+      <div style="display:grid; grid-template-columns: 80px 1fr; gap: 18px; align-items:center;">
+        <span class="mono" style="font-size:10px; letter-spacing:0.14em; color:var(--text-mute);">WK 0</span>
+        <div style="display:grid; grid-template-columns: 1fr 1fr 2.5fr 1fr; gap: 4px; height: 14px;">
+          <div style="background: var(--accent);"></div>
+          <div style="background: var(--accent); opacity:.85;"></div>
+          <div style="background: var(--accent); opacity:.7;"></div>
+          <div style="background: var(--accent); opacity:.55;"></div>
+        </div>
+        <span class="mono" style="font-size:10px; letter-spacing:0.14em; color:var(--text-mute); grid-column:1;">PHASE</span>
+        <div style="display:grid; grid-template-columns: 1fr 1fr 2.5fr 1fr; gap: 4px; font-family: var(--mono); font-size: 11px; letter-spacing:0.14em; color: var(--text);">
+          <div>01 DISCOVER</div>
+          <div>02 DESIGN</div>
+          <div>03 BUILD</div>
+          <div>04 OPERATE</div>
+        </div>
+        <span class="mono" style="font-size:10px; letter-spacing:0.14em; color:var(--text-mute); grid-column:1;">DURATION</span>
+        <div style="display:grid; grid-template-columns: 1fr 1fr 2.5fr 1fr; gap: 4px; font-family: var(--mono); font-size: 11px; color: var(--text-dim);">
+          <div>1 wk</div>
+          <div>1 wk</div>
+          <div>2–8 wk</div>
+          <div>ongoing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom: 64px;">
+  <div class="container-wide">
+
+    <!-- 01 DISCOVER -->
+    <article class="phase">
+      <div class="lhs">
+        <span class="ix">/01 — WK 0–1</span>
+        <h2>Discover</h2>
+        <p class="body" style="margin-top:14px;">Map the system you actually need vs the one you described.</p>
+      </div>
+      <div>
+        <p class="body">Most projects fail in scoping. We spend the first week aggressively narrowing the problem — interviewing operators, watching them work, reading the existing data — before anyone writes a line of code. We tell you when an idea won't work; we tell you when it'll work better than you thought.</p>
+        <h3>Activities</h3>
+        <ul>
+          <li>30-min discovery call (free)</li>
+          <li>Operator interviews + workflow shadowing</li>
+          <li>Data audit & readiness assessment</li>
+          <li>Risk register: model, eval, security, ops</li>
+          <li>Success-metric definition with baselines</li>
+        </ul>
+      </div>
+      <div>
+        <div class="artifact">
+          <div class="panel-head"><span class="dot"></span> ARTIFACT · DISCOVERY-MEMO.MD</div>
+          <div class="artifact-body">
+            <div style="color:var(--text-mute);"># discovery findings</div>
+            <div><span style="color:#88b4ff;">problem:</span> sales research bottleneck</div>
+            <div><span style="color:#88b4ff;">opportunity:</span> 11× output potential</div>
+            <div><span style="color:#88b4ff;">blockers:</span></div>
+            <div style="padding-left:14px;">- crm data quality (medium)</div>
+            <div style="padding-left:14px;">- handoff workflow (low)</div>
+            <div><span style="color:#88b4ff;">success:</span> <span style="color:#c2ffb3;">"5 leads/SDR/hr"</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 DESIGN -->
+    <article class="phase">
+      <div class="lhs">
+        <span class="ix">/02 — WK 1–2</span>
+        <h2>Design</h2>
+        <p class="body" style="margin-top:14px;">Architecture, model choice, and eval criteria — locked in writing.</p>
+      </div>
+      <div>
+        <p class="body">Before code: a system spec. Models chosen per task. Eval suite drafted with you so you can hold us to it. Architecture diagrams, integration plan, deployment path. Every assumption gets a name and a number — you'll see exactly what success looks like before we start building.</p>
+        <h3>Deliverables</h3>
+        <ul>
+          <li>System architecture & data-flow diagram</li>
+          <li>Model selection rationale (capability vs cost)</li>
+          <li>Eval suite v1 — golden set + rubrics</li>
+          <li>Integration map with your existing stack</li>
+          <li>Sprint plan with weekly demo schedule</li>
+        </ul>
+      </div>
+      <div>
+        <div class="artifact">
+          <div class="panel-head"><span class="dot"></span> ARTIFACT · SYSTEM.SPEC</div>
+          <div class="artifact-body">
+            <div><span style="color:#88b4ff;">name:</span> sales-research-agent</div>
+            <div><span style="color:#88b4ff;">runtime:</span> typescript / temporal</div>
+            <div><span style="color:#88b4ff;">model_router:</span></div>
+            <div style="padding-left:14px;">plan: claude-sonnet-4.5</div>
+            <div style="padding-left:14px;">extract: gpt-4.1-mini</div>
+            <div style="padding-left:14px;">draft: claude-haiku-4.5</div>
+            <div><span style="color:#88b4ff;">budget_p95:</span> <span style="color:#ffb86b;">$0.18 / lead</span></div>
+            <div><span style="color:#88b4ff;">eval_pass:</span> <span style="color:#c2ffb3;">"≥0.92 on golden"</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 BUILD -->
+    <article class="phase">
+      <div class="lhs">
+        <span class="ix">/03 — WK 2–10</span>
+        <h2>Build</h2>
+        <p class="body" style="margin-top:14px;">2-week sprints. Demos every Friday. Progress in production.</p>
+      </div>
+      <div>
+        <p class="body">We work in 2-week sprints with end-of-sprint demos against the eval suite. You see real numbers, every Friday — not slides. By the third demo, the system is running shadow traffic in your environment. By the last, it's live.</p>
+        <h3>Cadence</h3>
+        <ul>
+          <li>Daily stand-up in your Slack</li>
+          <li>Weekly Friday demo with eval scores</li>
+          <li>Continuous deploy to staging from day 3</li>
+          <li>Shadow traffic in production by sprint 2</li>
+          <li>Joint code reviews — you can take over anytime</li>
+        </ul>
+      </div>
+      <div>
+        <div class="artifact">
+          <div class="panel-head"><span class="dot"></span> ARTIFACT · SPRINT-3.DEMO</div>
+          <div class="artifact-body">
+            <div style="color:var(--text-mute);"># sprint 3 demo · fri 14:00 ET</div>
+            <div><span style="color:#88b4ff;">eval_score:</span> 0.94 <span style="color:#c2ffb3;">(↑ 0.07)</span></div>
+            <div><span style="color:#88b4ff;">p95_latency:</span> 6.2s <span style="color:#c2ffb3;">(↓ 1.4s)</span></div>
+            <div><span style="color:#88b4ff;">cost_per_run:</span> <span style="color:#ffb86b;">$0.14</span></div>
+            <div><span style="color:#88b4ff;">shadow_traffic:</span> 12% live</div>
+            <div><span style="color:#88b4ff;">next:</span> human-handoff UX</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 OPERATE -->
+    <article class="phase">
+      <div class="lhs">
+        <span class="ix">/04 — POST-LAUNCH</span>
+        <h2>Operate</h2>
+        <p class="body" style="margin-top:14px;">Optional retainer. We monitor. You own the roadmap.</p>
+      </div>
+      <div>
+        <p class="body">After launch you can take it from here, or keep us on. Monthly retainers cover monitoring, eval iteration, model upgrades, and one new feature per month. Most clients stay 6–12 months while their team levels up — then graduate.</p>
+        <h3>What's covered</h3>
+        <ul>
+          <li>24/7 monitoring & on-call rotation</li>
+          <li>Monthly eval review & quality reports</li>
+          <li>Model upgrades as new versions ship</li>
+          <li>One new feature or workflow per month</li>
+          <li>Async access to the team via Slack</li>
+        </ul>
+      </div>
+      <div>
+        <div class="artifact">
+          <div class="panel-head"><span class="dot"></span> ARTIFACT · MONTHLY-REVIEW.PDF</div>
+          <div class="artifact-body">
+            <div style="color:var(--text-mute);"># operate · oct 2026</div>
+            <div><span style="color:#88b4ff;">uptime:</span> <span style="color:#c2ffb3;">99.94%</span></div>
+            <div><span style="color:#88b4ff;">runs:</span> 184,221</div>
+            <div><span style="color:#88b4ff;">cost_total:</span> <span style="color:#ffb86b;">$1,847</span></div>
+            <div><span style="color:#88b4ff;">eval_drift:</span> <span style="color:#c2ffb3;">none</span></div>
+            <div><span style="color:#88b4ff;">shipped:</span> handoff_v2, csv_export</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- Principles -->
+<section class="section-pad" style="border-top: 1px solid var(--border);">
+  <div class="container-wide">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 32px;">
+      <div>
+        <span class="label">PRINCIPLES</span>
+        <h2 class="h-1" style="margin-top: 18px;">Six rules<br/>we don't break.</h2>
+      </div>
+    </div>
+    <div class="principle-grid hairline">
+      <div class="principle">
+        <span class="num">/01</span>
+        <h4>Eval before vibes.</h4>
+        <p>If we can't measure it, we don't ship it. Every system has a golden set and a rubric, scored on every change.</p>
+      </div>
+      <div class="principle">
+        <span class="num">/02</span>
+        <h4>Production, not pilot.</h4>
+        <p>We don't do POCs that die in a demo. The system is wired to your real stack from week one or we won't take the project.</p>
+      </div>
+      <div class="principle">
+        <span class="num">/03</span>
+        <h4>Model-agnostic by default.</h4>
+        <p>We build for the task, not the vendor. Routing layers let us swap models without rewriting the system.</p>
+      </div>
+      <div class="principle">
+        <span class="num">/04</span>
+        <h4>Your code, your repo.</h4>
+        <p>Code lives in your repo from commit one. No black boxes, no proprietary platforms, no vendor lock-in.</p>
+      </div>
+      <div class="principle">
+        <span class="num">/05</span>
+        <h4>Demos every Friday.</h4>
+        <p>Weekly demo against the eval suite, with the team. No status reports, no slide decks — just running software.</p>
+      </div>
+      <div class="principle">
+        <span class="num">/06</span>
+        <h4>Honest about limits.</h4>
+        <p>If an idea won't work, you'll hear it from us in week one — not month three. We'd rather lose the project than ship slop.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="ab-foot"></div>
+<script src="assets/partials.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact — agentbuilders</title>
+<link rel="stylesheet" href="assets/site.css" />
+<style>
+  .contact-grid {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px;
+    padding: 64px 0;
+  }
+  .contact-side { display: flex; flex-direction: column; gap: 36px; }
+  .info-block .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--text-mute); }
+  .info-block .v { font-family: var(--serif); font-size: 32px; line-height: 1.1; margin-top: 8px; letter-spacing: -0.01em; }
+  .info-block .v a { border-bottom: 1px solid var(--border-2); }
+  .info-block .v a:hover { color: var(--accent); border-color: var(--accent); }
+  .info-block p { font-size: 14px; color: var(--text-dim); margin-top: 8px; }
+
+  form.intake {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 36px;
+  }
+  .form-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--text-mute);
+  }
+  .field { margin-bottom: 22px; }
+  .field label {
+    display: block;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+  .field label .req { color: var(--accent); }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 12px 14px;
+    transition: border-color .15s;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: none; border-color: var(--accent);
+  }
+  .field textarea { min-height: 110px; resize: vertical; }
+  .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .opts label {
+    border: 1px solid var(--border-2);
+    padding: 12px 14px;
+    cursor: pointer;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--text-dim); text-transform: uppercase;
+    margin: 0;
+    transition: all .15s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .opts label:hover { color: var(--text); border-color: var(--text-dim); }
+  .opts input { display: none; }
+  .opts input:checked + span { color: var(--accent); }
+  .opts label:has(input:checked) { border-color: var(--accent); background: rgba(255,91,31,0.06); }
+  .opts label::before { content: ''; width: 10px; height: 10px; border: 1px solid var(--border-2); display: inline-block; }
+  .opts label:has(input:checked)::before { background: var(--accent); border-color: var(--accent); }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .submit-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 12px;
+    padding-top: 24px; border-top: 1px solid var(--border);
+  }
+  .small {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--text-mute);
+  }
+
+  .channels { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--border); }
+  .ch-row {
+    display: grid; grid-template-columns: 140px 1fr 80px;
+    padding: 18px 0; border-bottom: 1px solid var(--border);
+    align-items: center; gap: 16px;
+  }
+  .ch-row .ch-name { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--text); }
+  .ch-row .ch-desc { font-size: 13px; color: var(--text-dim); }
+  .ch-row .ch-link { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--accent); text-align: right; }
+
+  .ascii {
+    font-family: var(--mono); font-size: 11px; line-height: 1.4; color: var(--text-mute); white-space: pre;
+    border: 1px solid var(--border); padding: 24px; background: var(--bg-2);
+  }
+
+  @media (max-width: 1000px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .opts, .row2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-ab-page="contact">
+
+<div id="ab-nav"></div>
+
+<section class="page-intro">
+  <div class="container-wide">
+    <div class="page-intro-grid">
+      <div>
+        <span class="label">CONTACT</span>
+        <h1 class="h-display" style="margin-top:18px; max-width: 14ch;">Let's<br/>build it.</h1>
+      </div>
+      <div>
+        <p class="body-lg">Tell us what you're trying to ship. We'll come back within one business day with either a scoping call invite or an honest "we're not the right fit." No spam, no nurture sequences.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container-wide">
+    <div class="contact-grid">
+
+      <!-- LEFT — info -->
+      <aside class="contact-side">
+        <div class="info-block">
+          <span class="k">EMAIL</span>
+          <div class="v"><a href="mailto:hello@agentbuilders.io">hello@agentbuilders.io</a></div>
+          <p>For project enquiries, partnerships, or just hi. We read every email — really.</p>
+        </div>
+
+        <div class="info-block">
+          <span class="k">RESPONSE TIME</span>
+          <div class="v">&lt; 24 hours</div>
+          <p>Within one business day, Mon–Fri. Founders read project enquiries first.</p>
+        </div>
+
+        <div class="info-block">
+          <span class="k">OFFICE HOURS</span>
+          <div class="v">Tue · 11:00–13:00 ET</div>
+          <p>Open Zoom for any current or prospective client. No agenda needed.</p>
+        </div>
+
+        <div class="info-block">
+          <span class="k">OTHER CHANNELS</span>
+          <div class="channels">
+            <div class="ch-row">
+              <span class="ch-name">SLACK ↗</span>
+              <span class="ch-desc">Existing clients only — direct channel access.</span>
+              <span class="ch-link">OPEN →</span>
+            </div>
+            <div class="ch-row">
+              <span class="ch-name">LINKEDIN ↗</span>
+              <span class="ch-desc">Follow team updates & long-form essays.</span>
+              <span class="ch-link">OPEN →</span>
+            </div>
+            <div class="ch-row">
+              <span class="ch-name">CALENDLY ↗</span>
+              <span class="ch-desc">Skip the form. Book a 30-min scoping call.</span>
+              <span class="ch-link">BOOK →</span>
+            </div>
+            <div class="ch-row">
+              <span class="ch-name">CAREERS ↗</span>
+              <span class="ch-desc">3 openings. Senior agent engineers, remote.</span>
+              <span class="ch-link">OPEN →</span>
+            </div>
+          </div>
+        </div>
+
+        <pre class="ascii">  ┌────────────────────────────┐
+  │ AGENTBUILDERS · STUDIO     │
+  │ ────────────────────────── │
+  │ EST.    2024               │
+  │ HQ      remote · global    │
+  │ TEAM    8 humans           │
+  │ STATUS  taking on Q3 work  │
+  └────────────────────────────┘</pre>
+      </aside>
+
+      <!-- RIGHT — form -->
+      <form class="intake" onsubmit="event.preventDefault(); this.innerHTML='<div style=&quot;text-align:center; padding: 48px 0;&quot;><div style=&quot;font-family: var(--serif); font-size: 36px; line-height:1.1;&quot;>Got it. Talk soon.</div><div style=&quot;font-family: var(--mono); font-size:11px; letter-spacing:0.14em; color: var(--text-mute); margin-top: 18px;&quot;>RESPONSE WITHIN 24 HOURS · CHECK SPAM JUST IN CASE</div></div>';">
+        <div class="form-head">
+          <span><span class="dot" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent);"></span> &nbsp; INTAKE FORM · 001</span>
+          <span>~3 MIN</span>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label>YOUR NAME <span class="req">*</span></label>
+            <input type="text" required placeholder="Jane Doe" />
+          </div>
+          <div class="field">
+            <label>WORK EMAIL <span class="req">*</span></label>
+            <input type="email" required placeholder="jane@company.com" />
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label>COMPANY</label>
+            <input type="text" placeholder="Northwind, Inc." />
+          </div>
+          <div class="field">
+            <label>ROLE</label>
+            <input type="text" placeholder="VP Engineering" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>WHAT ARE YOU LOOKING TO BUILD? <span class="req">*</span></label>
+          <div class="opts">
+            <label><input type="checkbox" /><span>AGENT</span></label>
+            <label><input type="checkbox" /><span>AUTOMATION</span></label>
+            <label><input type="checkbox" /><span>MVP</span></label>
+            <label><input type="checkbox" /><span>WEB / APP</span></label>
+            <label><input type="checkbox" /><span>AEO / GEO</span></label>
+            <label><input type="checkbox" /><span>NOT SURE YET</span></label>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label>BUDGET RANGE</label>
+            <select>
+              <option>Select…</option>
+              <option>&lt; $25k</option>
+              <option>$25k – $75k</option>
+              <option>$75k – $200k</option>
+              <option>$200k+</option>
+              <option>Not sure / TBD</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>TIMELINE</label>
+            <select>
+              <option>Select…</option>
+              <option>ASAP — yesterday</option>
+              <option>Next 4–6 weeks</option>
+              <option>Next quarter</option>
+              <option>Exploring</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>TELL US ABOUT THE PROBLEM <span class="req">*</span></label>
+          <textarea required placeholder="What's the workflow, what's broken, what does success look like?"></textarea>
+        </div>
+
+        <div class="field">
+          <label>HOW DID YOU HEAR ABOUT US?</label>
+          <input type="text" placeholder="Friend, blog post, ChatGPT, just stumbled in…" />
+        </div>
+
+        <div class="submit-row">
+          <span class="small">WE'LL REPLY WITHIN 1 BUSINESS DAY · NO NEWSLETTER</span>
+          <button type="submit" class="btn btn-accent">SEND ENQUIRY →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="ab-foot"></div>
+<script src="assets/partials.js"></script>
+</body>
+</html>

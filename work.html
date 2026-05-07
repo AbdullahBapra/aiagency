@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Work — agentbuilders</title>
+<link rel="stylesheet" href="assets/site.css" />
+<style>
+  .work-feature {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    display: grid; grid-template-columns: 1.1fr 1fr;
+    margin-bottom: 24px;
+    min-height: 480px;
+  }
+  .work-feature .left {
+    padding: 48px;
+    display: flex; flex-direction: column; gap: 18px;
+    justify-content: space-between;
+  }
+  .work-feature .right {
+    border-left: 1px solid var(--border);
+    background: var(--bg);
+    background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 16px 16px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 32px;
+  }
+  .work-feature h3 { font-family: var(--serif); font-size: clamp(36px, 4vw, 56px); line-height: 1; letter-spacing: -0.01em; }
+  .results { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border-top: 1px solid var(--border); }
+  .results > div { padding: 18px 18px 18px 0; border-right: 1px solid var(--border); }
+  .results > div:last-child { border-right: 0; padding-right: 0; }
+  .res-val { font-family: var(--serif); font-size: 36px; line-height: 1; }
+  .res-val sup { color: var(--accent); font-size: 18px; }
+  .res-lbl { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--text-mute); margin-top: 8px; text-transform: uppercase; }
+
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .wg-card {
+    border: 1px solid var(--border);
+    padding: 32px;
+    display: flex; flex-direction: column; gap: 18px;
+    min-height: 320px;
+    background: var(--bg-2);
+    transition: all .2s;
+  }
+  .wg-card:hover { border-color: var(--text-dim); }
+  .wg-card .meta { display: flex; gap: 6px; }
+  .wg-card h4 { font-family: var(--serif); font-size: 32px; line-height: 1.05; }
+  .wg-card .stats-mini { display: flex; gap: 24px; margin-top: auto; }
+  .wg-card .stats-mini > div .v { font-family: var(--serif); font-size: 28px; }
+  .wg-card .stats-mini > div .v sup { color: var(--accent); }
+  .wg-card .stats-mini > div .l { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--text-mute); margin-top: 4px; }
+
+  .filter-bar {
+    display: flex; gap: 4px; flex-wrap: wrap;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 14px 0; margin-bottom: 32px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+  }
+  .filter-bar button {
+    padding: 6px 12px; border: 1px solid var(--border-2); color: var(--text-dim);
+  }
+  .filter-bar button.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+  @media (max-width: 1000px) {
+    .work-feature, .work-grid { grid-template-columns: 1fr; }
+    .work-feature .right { border-left: 0; border-top: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body data-ab-page="work">
+
+<div id="ab-nav"></div>
+
+<section class="page-intro">
+  <div class="container-wide">
+    <div class="page-intro-grid">
+      <div>
+        <span class="label">SELECTED WORK</span>
+        <h1 class="h-display" style="margin-top:18px;">Things we<br/>shipped.</h1>
+      </div>
+      <div>
+        <p class="body-lg">A sample of recent engagements. NDAs hide the rest. Each one represents a working production system, not a pilot — measurable outcomes, real users, real revenue.</p>
+        <div class="filter-bar" style="margin-top:32px;">
+          <button class="active">ALL</button>
+          <button>AGENT</button>
+          <button>AUTOMATION</button>
+          <button>MVP</button>
+          <button>WEB &amp; APP</button>
+          <button>AEO</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container-wide">
+
+    <!-- Featured 1 -->
+    <article class="work-feature">
+      <div class="left">
+        <div>
+          <div style="display:flex; gap:6px; margin-bottom:18px;"><span class="chip">SAAS · B2B</span><span class="chip">AGENT</span></div>
+          <span class="mono dim" style="font-size:11px; letter-spacing:0.14em;">CASE / 001 — NEXUS LABS</span>
+          <h3 style="margin-top:14px;">11× the SDR research output, 1/8 the cost.</h3>
+        </div>
+        <p class="body-lg">A B2B sales platform spent $480k/yr on SDR research. We built a four-tool agent that ran the same workflow autonomously — sourcing leads, enriching, drafting personalized outbound — handed off to humans only on edge cases.</p>
+        <div class="results">
+          <div><div class="res-val">11<sup>×</sup></div><div class="res-lbl">RESEARCH OUTPUT</div></div>
+          <div><div class="res-val">$60K</div><div class="res-lbl">ANNUAL COST</div></div>
+          <div><div class="res-val">5wk</div><div class="res-lbl">TIME TO LIVE</div></div>
+        </div>
+        <a class="btn" href="#" style="align-self:flex-start; margin-top:18px;">READ FULL STUDY →</a>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 400 360" width="100%" height="100%">
+          <g stroke="#2a2823" stroke-width="0.6" stroke-dasharray="2 4" fill="none">
+            <line x1="0" y1="60" x2="400" y2="60"/>
+            <line x1="0" y1="120" x2="400" y2="120"/>
+            <line x1="0" y1="180" x2="400" y2="180"/>
+            <line x1="0" y1="240" x2="400" y2="240"/>
+            <line x1="0" y1="300" x2="400" y2="300"/>
+          </g>
+          <g stroke="#f0ebe1" stroke-width="1.2" fill="none">
+            <path d="M 30 60 L 130 60 Q 150 60 150 80 L 150 100 Q 150 120 170 120 L 280 120 Q 300 120 300 140 L 300 180"/>
+            <path d="M 30 180 L 110 180 Q 130 180 130 200 L 130 220 Q 130 240 150 240 L 250 240"/>
+            <path d="M 30 300 L 200 300 Q 220 300 220 280 L 220 260"/>
+          </g>
+          <g fill="#ff5b1f">
+            <circle cx="30" cy="60" r="6"/>
+            <circle cx="30" cy="180" r="6"/>
+            <circle cx="30" cy="300" r="6"/>
+            <circle cx="370" cy="120" r="6"/>
+            <circle cx="300" cy="180" r="6"/>
+            <circle cx="250" cy="240" r="6"/>
+          </g>
+          <g fill="#0a0a0a" stroke="#f0ebe1" stroke-width="1">
+            <rect x="146" y="116" width="8" height="8"/>
+            <rect x="216" y="256" width="8" height="8"/>
+            <rect x="296" y="136" width="8" height="8"/>
+            <rect x="126" y="196" width="8" height="8"/>
+          </g>
+          <text x="40" y="52" fill="#5a554d" font-family="JetBrains Mono" font-size="9">CRM_INPUT</text>
+          <text x="40" y="172" fill="#5a554d" font-family="JetBrains Mono" font-size="9">WEB_SEARCH</text>
+          <text x="40" y="292" fill="#5a554d" font-family="JetBrains Mono" font-size="9">ENRICH_API</text>
+          <text x="320" y="116" fill="#ff5b1f" font-family="JetBrains Mono" font-size="9">→ DRAFT</text>
+          <text x="260" y="232" fill="#ff5b1f" font-family="JetBrains Mono" font-size="9">→ HANDOFF</text>
+        </svg>
+      </div>
+    </article>
+
+    <!-- Featured 2 -->
+    <article class="work-feature">
+      <div class="left">
+        <div>
+          <div style="display:flex; gap:6px; margin-bottom:18px;"><span class="chip">HEALTHTECH</span><span class="chip">AUTOMATION</span></div>
+          <span class="mono dim" style="font-size:11px; letter-spacing:0.14em;">CASE / 002 — KIRA HEALTH</span>
+          <h3 style="margin-top:14px;">Doctor notes to coded charts in 14 seconds.</h3>
+        </div>
+        <p class="body-lg">A telehealth platform processed 30k+ patient visits/month manually. We built a HIPAA-grade pipeline that ingests audio + notes, extracts clinical entities, generates ICD-10 codes, and posts to their EHR — with human review for low-confidence cases.</p>
+        <div class="results">
+          <div><div class="res-val">14s</div><div class="res-lbl">P95 LATENCY</div></div>
+          <div><div class="res-val">99.2<sup>%</sup></div><div class="res-lbl">CODE ACCURACY</div></div>
+          <div><div class="res-val">73<sup>%</sup></div><div class="res-lbl">STAFF TIME SAVED</div></div>
+        </div>
+        <a class="btn" href="#" style="align-self:flex-start; margin-top:18px;">READ FULL STUDY →</a>
+      </div>
+      <div class="right">
+        <svg viewBox="0 0 400 360" width="100%" height="100%">
+          <g stroke="#2a2823" stroke-width="0.6" fill="none">
+            <rect x="40" y="40" width="80" height="50"/>
+            <rect x="160" y="40" width="80" height="50"/>
+            <rect x="280" y="40" width="80" height="50"/>
+            <rect x="40" y="130" width="80" height="50"/>
+            <rect x="160" y="130" width="80" height="50"/>
+            <rect x="280" y="130" width="80" height="50"/>
+            <rect x="40" y="220" width="80" height="50"/>
+            <rect x="160" y="220" width="80" height="50"/>
+            <rect x="280" y="220" width="80" height="50"/>
+          </g>
+          <g fill="#ff5b1f" opacity="0.85">
+            <rect x="160" y="40" width="80" height="50"/>
+            <rect x="40" y="130" width="80" height="50"/>
+            <rect x="280" y="220" width="80" height="50"/>
+          </g>
+          <g stroke="#f0ebe1" stroke-width="1" fill="none">
+            <path d="M 120 65 L 160 65 M 240 65 L 280 65 M 80 90 L 80 130 M 200 90 L 200 130 M 320 90 L 320 130 M 120 155 L 160 155 M 240 155 L 280 155 M 80 180 L 80 220 M 200 180 L 200 220 M 320 180 L 320 220 M 120 245 L 160 245 M 240 245 L 280 245"/>
+          </g>
+          <text x="80" y="68" fill="#5a554d" font-family="JetBrains Mono" font-size="8" text-anchor="middle">INTAKE</text>
+          <text x="200" y="68" fill="#0a0a0a" font-family="JetBrains Mono" font-size="8" text-anchor="middle" font-weight="600">TRANSCRIBE</text>
+          <text x="320" y="68" fill="#5a554d" font-family="JetBrains Mono" font-size="8" text-anchor="middle">CLASSIFY</text>
+          <text x="80" y="158" fill="#0a0a0a" font-family="JetBrains Mono" font-size="8" text-anchor="middle" font-weight="600">EXTRACT</text>
+          <text x="200" y="158" fill="#5a554d" font-family="JetBrains Mono" font-size="8" text-anchor="middle">CODE</text>
+          <text x="320" y="158" fill="#5a554d" font-family="JetBrains Mono" font-size="8" text-anchor="middle">VALIDATE</text>
+          <text x="80" y="248" fill="#5a554d" font-family="JetBrains Mono" font-size="8" text-anchor="middle">REVIEW</text>
+          <text x="200" y="248" fill="#5a554d" font-family="JetBrains Mono" font-size="8" text-anchor="middle">EHR-POST</text>
+          <text x="320" y="248" fill="#0a0a0a" font-family="JetBrains Mono" font-size="8" text-anchor="middle" font-weight="600">AUDIT</text>
+        </svg>
+      </div>
+    </article>
+
+    <!-- Smaller grid -->
+    <div class="work-grid">
+      <article class="wg-card">
+        <div class="meta"><span class="chip">FINTECH</span><span class="chip">MVP</span></div>
+        <span class="mono dim" style="font-size:11px; letter-spacing:0.14em;">CASE / 003 — PARABLE</span>
+        <h4>Zero-to-launch AI underwriting MVP.</h4>
+        <p class="body">Built a full risk-assessment product in 9 weeks for a YC-backed fintech. Document ingest, decision engine, lender-facing dashboard.</p>
+        <div class="stats-mini">
+          <div><div class="v">9wk</div><div class="l">TIMELINE</div></div>
+          <div><div class="v">$8M<sup>+</sup></div><div class="l">SERIES A</div></div>
+          <div><div class="v">4wk</div><div class="l">POST-LAUNCH</div></div>
+        </div>
+      </article>
+
+      <article class="wg-card">
+        <div class="meta"><span class="chip">D2C</span><span class="chip">AEO</span></div>
+        <span class="mono dim" style="font-size:11px; letter-spacing:0.14em;">CASE / 004 — NORTHWIND</span>
+        <h4>3.4× ChatGPT citations in 90 days.</h4>
+        <p class="body">A consumer brand was invisible inside LLM answers. We restructured 200+ knowledge pages, added schema, and seeded retrieval signal across high-trust surfaces.</p>
+        <div class="stats-mini">
+          <div><div class="v">3.4<sup>×</sup></div><div class="l">CITATIONS</div></div>
+          <div><div class="v">+62<sup>%</sup></div><div class="l">REFERRALS</div></div>
+          <div><div class="v">90d</div><div class="l">CYCLE</div></div>
+        </div>
+      </article>
+
+      <article class="wg-card">
+        <div class="meta"><span class="chip">LEGALTECH</span><span class="chip">AGENT</span></div>
+        <span class="mono dim" style="font-size:11px; letter-spacing:0.14em;">CASE / 005 — LOOPCO</span>
+        <h4>Contract review at paralegal speed.</h4>
+        <p class="body">A two-agent system reviews commercial contracts, flags deviations from playbook, and drafts redlines. Rolled out to 4 legal teams.</p>
+        <div class="stats-mini">
+          <div><div class="v">8min</div><div class="l">PER CONTRACT</div></div>
+          <div><div class="v">96<sup>%</sup></div><div class="l">PRECISION</div></div>
+          <div><div class="v">4tm</div><div class="l">DEPLOYED</div></div>
+        </div>
+      </article>
+
+      <article class="wg-card">
+        <div class="meta"><span class="chip">ECOMMERCE</span><span class="chip">WEB & APP</span></div>
+        <span class="mono dim" style="font-size:11px; letter-spacing:0.14em;">CASE / 006 — ALTITUDE</span>
+        <h4>Conversational shopping concierge.</h4>
+        <p class="body">A streaming agent UI on top of a 40k SKU catalog. RAG, vision-aware product matching, cart actions, follow-ups. +24% AOV on enrolled users.</p>
+        <div class="stats-mini">
+          <div><div class="v">+24<sup>%</sup></div><div class="l">AOV</div></div>
+          <div><div class="v">+38<sup>%</sup></div><div class="l">CONVERSION</div></div>
+          <div><div class="v">7wk</div><div class="l">SHIPPED</div></div>
+        </div>
+      </article>
+
+      <article class="wg-card">
+        <div class="meta"><span class="chip">B2B SAAS</span><span class="chip">AUTOMATION</span></div>
+        <span class="mono dim" style="font-size:11px; letter-spacing:0.14em;">CASE / 007 — STRATA</span>
+        <h4>Inbound triage that actually triages.</h4>
+        <p class="body">Replaced a brittle Zapier chain that broke weekly with a proper agent triage system — routing 4k+ inbound messages/day with full audit trail.</p>
+        <div class="stats-mini">
+          <div><div class="v">4k</div><div class="l">MSG/DAY</div></div>
+          <div><div class="v">0</div><div class="l">BREAKAGES</div></div>
+          <div><div class="v">2wk</div><div class="l">SHIPPED</div></div>
+        </div>
+      </article>
+
+      <article class="wg-card" style="background: var(--accent); color: var(--bg); border-color: var(--accent);">
+        <span class="mono" style="font-size:11px; letter-spacing:0.14em;">YOUR CASE / NEXT</span>
+        <h4 style="color: var(--bg); margin-top: 8px;">Want to be the next study?</h4>
+        <p style="color: rgba(10,10,10,0.7); font-size: 14px; line-height:1.6;">We take on 6–8 new engagements per quarter. Tell us what you're trying to ship.</p>
+        <a href="contact.html" class="btn" style="background: var(--bg); color: var(--text); border-color: var(--bg); align-self: flex-start; margin-top: auto;">START A PROJECT →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div id="ab-foot"></div>
+<script src="assets/partials.js"></script>
+</body>
+</html>

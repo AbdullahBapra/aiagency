@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Insights — agentbuilders</title>
+<link rel="stylesheet" href="assets/site.css" />
+<style>
+  .feat-post {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    margin-top: 32px;
+  }
+  .feat-post .fp-vis {
+    background: var(--bg);
+    background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 16px 16px;
+    border-right: 1px solid var(--border);
+    padding: 48px;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 380px;
+  }
+  .feat-post .fp-body { padding: 48px; display: flex; flex-direction: column; gap: 18px; justify-content: space-between; }
+  .feat-post h2 { font-family: var(--serif); font-size: clamp(36px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.01em; }
+  .feat-post .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .feat-post .author { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--text-mute); }
+
+  .filter-tabs {
+    display: flex; gap: 0;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    margin: 48px 0 32px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .filter-tabs button {
+    padding: 16px 22px;
+    border-right: 1px solid var(--border);
+    color: var(--text-dim);
+    transition: all .15s;
+  }
+  .filter-tabs button.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+  .filter-tabs button:hover { color: var(--text); }
+  .filter-tabs span.fill { flex: 1; border-right: 1px solid var(--border); }
+
+  .post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+  }
+  .post {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 28px;
+    display: flex; flex-direction: column; gap: 14px;
+    min-height: 360px;
+    transition: background .2s;
+  }
+  .post:hover { background: var(--panel); }
+  .post .meta { display: flex; gap: 6px; align-items: center; }
+  .post h3 { font-family: var(--serif); font-size: 26px; line-height: 1.15; letter-spacing: -0.01em; }
+  .post p { font-size: 13px; line-height: 1.6; color: var(--text-dim); }
+  .post .foot {
+    margin-top: auto;
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--text-mute);
+  }
+  .post .foot .read { color: var(--accent); }
+
+  .news-letter {
+    margin-top: 48px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    padding: 48px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+  }
+  .news-letter h3 { font-family: var(--serif); font-size: 36px; line-height: 1.05; letter-spacing: -0.01em; }
+  .news-letter form { display: flex; gap: 8px; }
+  .news-letter input {
+    flex: 1; background: var(--bg); border: 1px solid var(--border);
+    padding: 14px 16px; color: var(--text); font-family: var(--mono); font-size: 13px;
+  }
+  .news-letter input:focus { outline: none; border-color: var(--accent); }
+
+  @media (max-width: 1000px) {
+    .feat-post, .news-letter { grid-template-columns: 1fr; }
+    .post-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-ab-page="blog">
+
+<div id="ab-nav"></div>
+
+<section class="page-intro">
+  <div class="container-wide">
+    <div class="page-intro-grid">
+      <div>
+        <span class="label">INSIGHTS</span>
+        <h1 class="h-display" style="margin-top:18px; max-width:14ch;">From the lab.</h1>
+      </div>
+      <div>
+        <p class="body-lg">Playbooks, postmortems, and engineering notes from the systems we ship. We publish what we wish someone had told us — no hype, no hot takes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured -->
+<section class="section-pad-sm">
+  <div class="container-wide">
+    <div class="feat-post">
+      <div class="fp-vis">
+        <svg viewBox="0 0 320 320" width="100%" height="100%">
+          <g stroke="#2a2823" stroke-width="0.6" stroke-dasharray="2 4" fill="none">
+            <line x1="40" y1="40" x2="40" y2="280"/>
+            <line x1="40" y1="280" x2="280" y2="280"/>
+          </g>
+          <g stroke="#5a554d" stroke-width="0.4" fill="none">
+            <line x1="40" y1="100" x2="280" y2="100"/>
+            <line x1="40" y1="160" x2="280" y2="160"/>
+            <line x1="40" y1="220" x2="280" y2="220"/>
+          </g>
+          <path d="M 40 240 L 80 220 L 120 200 L 160 170 L 200 150 L 240 140 L 280 130" stroke="#f0ebe1" stroke-width="1.3" fill="none"/>
+          <path d="M 40 250 L 80 230 L 120 240 L 160 220 L 200 230 L 240 200 L 280 180" stroke="#ff5b1f" stroke-width="1.5" fill="none"/>
+          <g fill="#ff5b1f">
+            <circle cx="40" cy="250" r="3"/>
+            <circle cx="120" cy="240" r="3"/>
+            <circle cx="200" cy="230" r="3"/>
+            <circle cx="280" cy="180" r="3"/>
+          </g>
+          <g fill="#f0ebe1">
+            <circle cx="40" cy="240" r="3"/>
+            <circle cx="120" cy="200" r="3"/>
+            <circle cx="200" cy="150" r="3"/>
+            <circle cx="280" cy="130" r="3"/>
+          </g>
+          <text x="40" y="30" fill="#5a554d" font-family="JetBrains Mono" font-size="9">PERCEIVED vs MEASURED</text>
+          <text x="285" y="135" fill="#f0ebe1" font-family="JetBrains Mono" font-size="9">PERCEIVED</text>
+          <text x="285" y="185" fill="#ff5b1f" font-family="JetBrains Mono" font-size="9">MEASURED</text>
+        </svg>
+      </div>
+      <div class="fp-body">
+        <div>
+          <div class="meta"><span class="chip">RESEARCH</span><span class="chip new">FEATURED</span><span class="author">· APR 2026 · 14 MIN READ</span></div>
+          <h2 style="margin-top:24px;">The eval gap: why your agent is worse than you think.</h2>
+        </div>
+        <p class="body-lg">We benchmarked 300 production agents across 12 industries. The gap between teams' perceived quality and our measured quality averaged 41 percentage points. Here's why — and the four moves that closed it.</p>
+        <div>
+          <span class="author">REZA SHIRAZI · ANA SALGADO</span>
+          <div style="margin-top:18px;">
+            <a class="btn btn-light" href="#">READ THE STUDY →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="filter-tabs">
+      <button class="active">ALL</button>
+      <button>RESEARCH</button>
+      <button>PLAYBOOK</button>
+      <button>ENGINEERING</button>
+      <button>OPINION</button>
+      <button>COMPANY</button>
+      <span class="fill"></span>
+      <button style="border-right:0;">RSS ↗</button>
+    </div>
+
+    <!-- Grid -->
+    <div class="post-grid">
+      <article class="post">
+        <div class="meta"><span class="chip">PLAYBOOK</span><span class="chip new">NEW</span></div>
+        <h3>AEO in 2026: how to actually get cited by ChatGPT.</h3>
+        <p>Six structural moves that moved the needle on citations across our portfolio. And three that didn't matter at all — the SEO playbook that translated, and the one that didn't.</p>
+        <div class="foot"><span>MIRA OKAFOR</span><span class="read">READ →</span></div>
+      </article>
+
+      <article class="post">
+        <div class="meta"><span class="chip">ENGINEERING</span></div>
+        <h3>Choosing your agent's memory model.</h3>
+        <p>Vector store, summary buffer, scratchpad, hybrid? A decision tree from 30+ shipped agents — and the three patterns that work most of the time.</p>
+        <div class="foot"><span>DANI KOVACH</span><span class="read">READ →</span></div>
+      </article>
+
+      <article class="post">
+        <div class="meta"><span class="chip">RESEARCH</span></div>
+        <h3>Cost-routing: when small models actually win.</h3>
+        <p>We instrumented 4 production agents with 12 different routing strategies. The boring answer beats the clever one — most of the time.</p>
+        <div class="foot"><span>ANA SALGADO</span><span class="read">READ →</span></div>
+      </article>
+
+      <article class="post">
+        <div class="meta"><span class="chip">OPINION</span></div>
+        <h3>Why we don't do POCs.</h3>
+        <p>Proofs of concept are a tax both parties pay so that nobody has to commit. We've stopped offering them — here's what we do instead, and why our close rate went up.</p>
+        <div class="foot"><span>REZA SHIRAZI</span><span class="read">READ →</span></div>
+      </article>
+
+      <article class="post">
+        <div class="meta"><span class="chip">PLAYBOOK</span></div>
+        <h3>Streaming UI: the fifteen patterns that matter.</h3>
+        <p>Token streaming is the easy part. The hard part is the in-between — partial states, structured tool calls, recoverable failures. Fifteen patterns we use on every product.</p>
+        <div class="foot"><span>JULES TAN</span><span class="read">READ →</span></div>
+      </article>
+
+      <article class="post">
+        <div class="meta"><span class="chip">ENGINEERING</span></div>
+        <h3>HIPAA-grade RAG: a working architecture.</h3>
+        <p>What it actually takes to build a retrieval system that survives a healthcare audit. Walk-through with code from a live deployment.</p>
+        <div class="foot"><span>HASSAN MALIK</span><span class="read">READ →</span></div>
+      </article>
+
+      <article class="post">
+        <div class="meta"><span class="chip">RESEARCH</span></div>
+        <h3>The 41% rule for agent reliability.</h3>
+        <p>Agents that succeed at &lt;41% on hard tasks degrade users' trust faster than systems that decline gracefully. The number we keep coming back to.</p>
+        <div class="foot"><span>ANA SALGADO</span><span class="read">READ →</span></div>
+      </article>
+
+      <article class="post">
+        <div class="meta"><span class="chip">OPINION</span></div>
+        <h3>"AI strategy" is a smell.</h3>
+        <p>If a vendor sells you AI strategy without a working system attached, walk. The strategy lives downstream of the build, not upstream.</p>
+        <div class="foot"><span>ELIN CARLSEN</span><span class="read">READ →</span></div>
+      </article>
+
+      <article class="post">
+        <div class="meta"><span class="chip">COMPANY</span></div>
+        <h3>We're hiring three senior agent engineers.</h3>
+        <p>Three openings, fully remote, top-of-market comp. What we look for, what we don't, and the take-home that filters 90% of candidates.</p>
+        <div class="foot"><span>REZA SHIRAZI</span><span class="read">READ →</span></div>
+      </article>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="news-letter">
+      <div>
+        <span class="label">NEWSLETTER</span>
+        <h3 style="margin-top:18px;">One real essay per month.<br/>No fluff.</h3>
+        <p class="body" style="margin-top:14px;">Engineering notes and playbooks from the work. ~3000 readers. Unsubscribe anywhere.</p>
+      </div>
+      <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='SUBSCRIBED ✓';">
+        <input type="email" placeholder="you@company.com" />
+        <button type="submit" class="btn btn-accent">SUBSCRIBE →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="ab-foot"></div>
+<script src="assets/partials.js"></script>
+</body>
+</html>

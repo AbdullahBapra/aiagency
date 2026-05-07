@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — agentbuilders</title>
+<link rel="stylesheet" href="assets/site.css" />
+<style>
+  .manifesto {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4.2vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+  }
+  .manifesto em { color: var(--accent); font-style: italic; }
+  .belief-grid {
+    display: grid; grid-template-columns: repeat(2,1fr);
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+  }
+  .belief {
+    padding: 32px 32px 32px 0;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 64px 1fr; gap: 18px;
+  }
+  .belief:nth-child(2n) { border-right: 0; padding-left: 32px; padding-right: 0; }
+  .belief .num { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--accent); }
+  .belief h4 { font-family: var(--serif); font-size: 24px; line-height: 1.15; letter-spacing: -0.01em; }
+  .belief p { font-size: 14px; line-height: 1.6; color: var(--text-dim); margin-top: 10px; }
+
+  .team-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border);
+  }
+  .person {
+    padding: 28px 24px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-2);
+  }
+  .person:nth-child(4n) { border-right: 0; }
+  .person:nth-last-child(-n+4) { border-bottom: 0; }
+  .avatar {
+    width: 100%; aspect-ratio: 1/1;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 12px 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 56px; color: var(--accent);
+  }
+  .person h4 { font-family: var(--serif); font-size: 22px; letter-spacing: -0.01em; }
+  .person .role { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--text-mute); margin-top: 6px; text-transform: uppercase; }
+  .person p { font-size: 12px; color: var(--text-dim); margin-top: 12px; line-height: 1.55; }
+  .person .links { display: flex; gap: 12px; margin-top: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; }
+  .person .links a { color: var(--accent); }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    border-top: 1px solid var(--border);
+  }
+  .tl-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+  }
+  .tl-row .y { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--accent); }
+  .tl-row h4 { font-family: var(--serif); font-size: 22px; line-height: 1.2; }
+  .tl-row p { font-size: 13px; color: var(--text-dim); margin-top: 8px; max-width: 60ch; }
+
+  @media (max-width: 1000px) {
+    .belief-grid, .team-grid { grid-template-columns: 1fr 1fr; }
+    .belief:nth-child(2n) { padding-left: 0; }
+    .person:nth-child(2n) { border-right: 0; }
+    .person:nth-child(2n+1) { border-right: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body data-ab-page="about">
+
+<div id="ab-nav"></div>
+
+<section class="page-intro">
+  <div class="container-wide">
+    <div class="page-intro-grid">
+      <div>
+        <span class="label">ABOUT</span>
+        <h1 class="h-display" style="margin-top:18px; max-width: 14ch;">An engineering studio.</h1>
+      </div>
+      <div>
+        <p class="body-lg">agentbuilders is a small team of senior engineers, designers, and operators building AI systems for ambitious companies. We work like a studio, not an agency — high taste, low headcount, real software.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Manifesto -->
+<section class="section-pad">
+  <div class="container-wide">
+    <span class="label">MANIFESTO</span>
+    <p class="manifesto" style="margin-top:24px;">
+      Most AI work today is <em>theatre.</em> Decks. Demos. Pilots that never ship. We're tired of it. We started agentbuilders to make exactly the opposite — quiet, working systems that earn their keep.
+    </p>
+
+    <div class="belief-grid">
+      <div class="belief">
+        <span class="num">/01</span>
+        <div>
+          <h4>Software is the deliverable.</h4>
+          <p>Not slides, not strategy memos, not "AI readiness assessments." If it isn't running in production by the end of the engagement, we failed.</p>
+        </div>
+      </div>
+      <div class="belief">
+        <span class="num">/02</span>
+        <div>
+          <h4>Small, senior, embedded.</h4>
+          <p>No staff aug ladders, no offshored junior teams. Every engagement is led end-to-end by a senior engineer with at least 8 years shipping production systems.</p>
+        </div>
+      </div>
+      <div class="belief">
+        <span class="num">/03</span>
+        <div>
+          <h4>Honest scope.</h4>
+          <p>If your idea won't work, we'll tell you in week one — not month three. We say no more than we say yes, because that's how the work stays good.</p>
+        </div>
+      </div>
+      <div class="belief">
+        <span class="num">/04</span>
+        <div>
+          <h4>Taste matters.</h4>
+          <p>The best AI products feel quiet, fast, almost invisible. We obsess over latency, microcopy, and the tenth-percentile experience — not the demo path.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="section-pad" style="border-top: 1px solid var(--border); background: var(--bg-2);">
+  <div class="container-wide">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 32px;">
+      <div>
+        <span class="label">TEAM</span>
+        <h2 class="h-1" style="margin-top: 18px;">Eight humans.<br/>One studio.</h2>
+      </div>
+      <p class="body" style="max-width: 36ch;">A senior pod of engineers, designers, researchers and operators. Remote-first, distributed across four timezones.</p>
+    </div>
+
+    <div class="team-grid">
+      <div class="person">
+        <div class="avatar">RS</div>
+        <h4>Reza Shirazi</h4>
+        <div class="role">FOUNDER · ENGINEERING</div>
+        <p>Ex-Stripe, ex-Anthropic infra. Builds the gnarly systems other people quote forever.</p>
+        <div class="links"><a href="#">LINKEDIN ↗</a><a href="#">X ↗</a></div>
+      </div>
+      <div class="person">
+        <div class="avatar">MO</div>
+        <h4>Mira Okafor</h4>
+        <div class="role">FOUNDER · DESIGN</div>
+        <p>Designed AI-native UX at four shipped products. Cares deeply about the tenth-percentile case.</p>
+        <div class="links"><a href="#">LINKEDIN ↗</a><a href="#">SITE ↗</a></div>
+      </div>
+      <div class="person">
+        <div class="avatar">DK</div>
+        <h4>Dani Kovach</h4>
+        <div class="role">PRINCIPAL ENGINEER</div>
+        <p>Distributed systems, evals, observability. Has opinions about every queue you've ever used.</p>
+        <div class="links"><a href="#">LINKEDIN ↗</a><a href="#">GH ↗</a></div>
+      </div>
+      <div class="person">
+        <div class="avatar">JT</div>
+        <h4>Jules Tan</h4>
+        <div class="role">SENIOR ENGINEER</div>
+        <p>Frontend specialist for streaming AI UIs. Wrote two of the libraries you probably use.</p>
+        <div class="links"><a href="#">LINKEDIN ↗</a><a href="#">GH ↗</a></div>
+      </div>
+      <div class="person">
+        <div class="avatar">AS</div>
+        <h4>Ana Salgado</h4>
+        <div class="role">RESEARCH ENGINEER</div>
+        <p>PhD in NLP. Owns our eval methodology and model-routing systems.</p>
+        <div class="links"><a href="#">LINKEDIN ↗</a><a href="#">PAPER ↗</a></div>
+      </div>
+      <div class="person">
+        <div class="avatar">HM</div>
+        <h4>Hassan Malik</h4>
+        <div class="role">SENIOR ENGINEER</div>
+        <p>Backend, infra, security. Has shipped HIPAA-grade systems three times. Skeptical of magic.</p>
+        <div class="links"><a href="#">LINKEDIN ↗</a><a href="#">GH ↗</a></div>
+      </div>
+      <div class="person">
+        <div class="avatar">EC</div>
+        <h4>Elin Carlsen</h4>
+        <div class="role">PRODUCT MANAGER</div>
+        <p>Keeps everyone honest about scope. Ex-founder, knows what it costs to be late.</p>
+        <div class="links"><a href="#">LINKEDIN ↗</a></div>
+      </div>
+      <div class="person">
+        <div class="avatar">+</div>
+        <h4>You, maybe?</h4>
+        <div class="role">SENIOR AGENT ENGINEER</div>
+        <p>We're hiring. Remote, top of market, only senior roles. Ship fast, ship well.</p>
+        <div class="links"><a href="#">SEE ROLES →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="section-pad">
+  <div class="container-wide">
+    <div style="display:grid; grid-template-columns: 1fr 2fr; gap: 64px; align-items:start;">
+      <div>
+        <span class="label">TIMELINE</span>
+        <h2 class="h-1" style="margin-top: 18px;">The story<br/>so far.</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-row">
+          <span class="y">2024 · Q2</span>
+          <div>
+            <h4>Reza & Mira leave their jobs.</h4>
+            <p>Two former colleagues from Stripe and Anthropic decide most "AI consultancies" are fundamentally broken — they sell consultants, not software. They start agentbuilders to be the opposite.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <span class="y">2024 · Q4</span>
+          <div>
+            <h4>First production system live.</h4>
+            <p>Engagement #1 ships in 7 weeks. The system is still running today. Three of those first five clients are still partners.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <span class="y">2025 · Q2</span>
+          <div>
+            <h4>Team grows to six.</h4>
+            <p>Dani, Jules, Ana, and Hassan join. We codify the 4-phase process and the "evals before vibes" rule. We turn down our first project.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <span class="y">2025 · Q4</span>
+          <div>
+            <h4>30 systems shipped.</h4>
+            <p>We hit 30 production systems and our first NPS survey: 78. We start publishing playbooks and eval methodology open-source.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <span class="y">2026 · NOW</span>
+          <div>
+            <h4>40+ systems, 8 humans, still small.</h4>
+            <p>We could be bigger. We've decided not to be — yet. The work is too good and the team is too tight to dilute. Hiring three senior engineers in 2026.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="ab-foot"></div>
+<script src="assets/partials.js"></script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Services — agentbuilders</title>
+<link rel="stylesheet" href="assets/site.css" />
+<style>
+  .svc-row {
+    display: grid;
+    grid-template-columns: 280px 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    padding: 56px 0;
+    align-items: start;
+  }
+  .svc-row:last-child { border-bottom: 1px solid var(--border); }
+  .svc-row .col-1 { padding-right: 32px; }
+  .svc-row .col-2 { padding-right: 32px; }
+  .svc-row h2 { font-family: var(--serif); font-size: clamp(36px, 4vw, 56px); line-height: 1; margin-bottom: 16px; letter-spacing: -0.01em; }
+  .svc-row .ix { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--accent); }
+  .svc-row h3 { font-family: var(--serif); font-size: 18px; margin-bottom: 6px; }
+  .deliverables { list-style: none; }
+  .deliverables li {
+    display: grid; grid-template-columns: 18px 1fr; gap: 12px;
+    padding: 12px 0; border-bottom: 1px dashed var(--border);
+    font-size: 14px; color: var(--text-dim);
+  }
+  .deliverables li::before {
+    content: '+'; color: var(--accent); font-family: var(--mono); font-size: 14px;
+  }
+  .meta-list {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-top: 24px;
+  }
+  .meta-list div {
+    border: 1px solid var(--border);
+    padding: 14px;
+  }
+  .meta-list .k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--text-mute); text-transform: uppercase; }
+  .meta-list .v { font-family: var(--serif); font-size: 24px; margin-top: 6px; }
+
+  .stack-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    border: 1px solid var(--border);
+    margin-top: 32px;
+  }
+  .stack-cell {
+    padding: 18px 14px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--text-dim);
+    text-align: center;
+  }
+  .stack-cell:nth-child(6n) { border-right: 0; }
+  .stack-cell:nth-last-child(-n+6) { border-bottom: 0; }
+  .stack-cell:hover { color: var(--accent); }
+
+  @media (max-width: 1000px) {
+    .svc-row { grid-template-columns: 1fr; gap: 24px; }
+    .stack-grid { grid-template-columns: repeat(3, 1fr); }
+    .stack-cell:nth-child(6n) { border-right: 1px solid var(--border); }
+    .stack-cell:nth-child(3n) { border-right: 0; }
+  }
+</style>
+</head>
+<body data-ab-page="services">
+
+<div id="ab-nav"></div>
+
+<section class="page-intro">
+  <div class="container-wide">
+    <div class="page-intro-grid">
+      <div>
+        <span class="label">SERVICES</span>
+        <h1 class="h-display" style="margin-top:18px; max-width:14ch;">What we build.</h1>
+      </div>
+      <div>
+        <p class="body-lg">Five focused offerings, each tied to outcomes you can measure. Engagements typically run 2–10 weeks fixed-scope, optionally followed by a monthly retainer.</p>
+        <div style="display:flex; gap:10px; margin-top:24px;">
+          <a class="btn btn-accent" href="contact.html">START A PROJECT →</a>
+          <a class="btn" href="pricing.html">PRICING</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 0 0 96px;">
+  <div class="container-wide">
+
+    <!-- ===== AGENT DEV ===== -->
+    <div class="svc-row" id="agents">
+      <div class="col-1">
+        <span class="ix">/01 — AGENT DEVELOPMENT</span>
+        <h2 style="margin-top:14px;">Agent<br/>development</h2>
+        <p class="body-sm">Multi-step agents that own real workflows.</p>
+      </div>
+      <div class="col-2">
+        <p class="body">We design agents around a real job to be done — not a chatbot UI. Tool use, memory, retrieval, planning, and recovery are all production-shaped from day one. Every agent ships with an eval suite so you know it's getting better, not worse.</p>
+        <h3 style="margin-top: 28px;">Where it fits</h3>
+        <ul class="deliverables">
+          <li>Sales research & outbound personalization</li>
+          <li>Support tier-1 with safe handoff</li>
+          <li>Internal-ops copilots (finance, HR, IT)</li>
+          <li>Document review, contract analysis, claims triage</li>
+          <li>Vertical research agents (legal, medical, scientific)</li>
+        </ul>
+      </div>
+      <div class="col-3">
+        <div class="terminal">
+          <div class="panel-head"><span class="dot"></span> AGENT.SPEC · YAML</div>
+          <div style="padding:18px; font-family:var(--mono); font-size:12px; line-height:1.7;">
+            <div style="color:var(--text-mute);"># sales-research-agent</div>
+            <div><span style="color:#88b4ff;">model:</span> claude-sonnet-4.5</div>
+            <div><span style="color:#88b4ff;">tools:</span></div>
+            <div style="padding-left:14px;">- web_search</div>
+            <div style="padding-left:14px;">- crm_lookup</div>
+            <div style="padding-left:14px;">- enrich_company</div>
+            <div><span style="color:#88b4ff;">memory:</span> <span style="color:#c2ffb3;">"vector + summary"</span></div>
+            <div><span style="color:#88b4ff;">eval:</span> <span style="color:#c2ffb3;">"./evals/research.yaml"</span></div>
+            <div><span style="color:#88b4ff;">sla_p95:</span> <span style="color:#ffb86b;">8.0s</span></div>
+          </div>
+        </div>
+        <div class="meta-list">
+          <div><div class="k">TIMELINE</div><div class="v">4–8 wks</div></div>
+          <div><div class="k">FROM</div><div class="v">$28k</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== AUTOMATION ===== -->
+    <div class="svc-row" id="automation">
+      <div class="col-1">
+        <span class="ix">/02 — AI AUTOMATION</span>
+        <h2 style="margin-top:14px;">AI<br/>automation</h2>
+        <p class="body-sm">Replace manual ops with intelligent pipelines.</p>
+      </div>
+      <div class="col-2">
+        <p class="body">If your team spends hours on the same kind of decision-shaped work — reading, sorting, classifying, drafting — there's an automation hiding in there. We find it, scope it, and ship it as a monitored system that runs 24/7.</p>
+        <h3 style="margin-top: 28px;">What it replaces</h3>
+        <ul class="deliverables">
+          <li>Brittle Zapier/Make chains that break weekly</li>
+          <li>Manual data entry, spreadsheet wrangling</li>
+          <li>Inbox triage, lead routing, intake forms</li>
+          <li>Document parsing (invoices, resumes, contracts)</li>
+          <li>Content ops — drafting, repurposing, tagging</li>
+        </ul>
+      </div>
+      <div class="col-3">
+        <div class="panel" style="padding: 0;">
+          <div class="panel-head"><span class="dot"></span> PIPELINE · LIVE</div>
+          <div style="padding: 24px;">
+            <svg viewBox="0 0 320 220" width="100%">
+              <g stroke="#2a2823" stroke-width="0.6" stroke-dasharray="2 4" fill="none">
+                <line x1="0" y1="40" x2="320" y2="40"/>
+                <line x1="0" y1="110" x2="320" y2="110"/>
+                <line x1="0" y1="180" x2="320" y2="180"/>
+              </g>
+              <g stroke="#f0ebe1" stroke-width="1.2" fill="none">
+                <path d="M 30 40 L 110 40 L 130 110 L 200 110 L 220 180 L 290 180"/>
+                <path d="M 30 110 L 130 110"/>
+                <path d="M 130 110 L 220 40 L 290 40"/>
+              </g>
+              <g fill="#ff5b1f">
+                <circle cx="30" cy="40" r="5"/>
+                <circle cx="30" cy="110" r="5"/>
+                <circle cx="290" cy="40" r="5"/>
+                <circle cx="290" cy="180" r="5"/>
+              </g>
+              <g fill="#0a0a0a" stroke="#f0ebe1" stroke-width="1.2">
+                <rect x="100" y="30" width="20" height="20"/>
+                <rect x="120" y="100" width="20" height="20"/>
+                <rect x="190" y="100" width="20" height="20"/>
+                <rect x="210" y="170" width="20" height="20"/>
+                <rect x="210" y="30" width="20" height="20"/>
+              </g>
+              <text x="30" y="62" fill="#5a554d" font-family="JetBrains Mono" font-size="9">INPUT</text>
+              <text x="100" y="20" fill="#5a554d" font-family="JetBrains Mono" font-size="9">CLASSIFY</text>
+              <text x="190" y="138" fill="#5a554d" font-family="JetBrains Mono" font-size="9">ENRICH</text>
+              <text x="260" y="62" fill="#ff5b1f" font-family="JetBrains Mono" font-size="9">CRM</text>
+              <text x="260" y="200" fill="#ff5b1f" font-family="JetBrains Mono" font-size="9">SLACK</text>
+            </svg>
+          </div>
+        </div>
+        <div class="meta-list">
+          <div><div class="k">TIMELINE</div><div class="v">2–4 wks</div></div>
+          <div><div class="k">FROM</div><div class="v">$12k</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MVP ===== -->
+    <div class="svc-row" id="mvp">
+      <div class="col-1">
+        <span class="ix">/03 — MVP DEVELOPMENT</span>
+        <h2 style="margin-top:14px;">AI MVP<br/>product dev</h2>
+        <p class="body-sm">Zero to live AI product, 6–10 weeks.</p>
+      </div>
+      <div class="col-2">
+        <p class="body">For founders and product teams shipping a new AI product from scratch. We compress the messy first 90 days — model selection, eval harness, infra, UI patterns, billing, observability — into a single fixed-scope sprint.</p>
+        <h3 style="margin-top: 28px;">You get</h3>
+        <ul class="deliverables">
+          <li>Live product on your domain, not a demo link</li>
+          <li>Usage-based or seat billing with Stripe</li>
+          <li>Auth, teams, audit logs, admin tools</li>
+          <li>Streaming AI UI patterns done right</li>
+          <li>Eval harness + telemetry from day one</li>
+          <li>Architecture handoff or ongoing retainer</li>
+        </ul>
+      </div>
+      <div class="col-3">
+        <div class="panel" style="padding: 0;">
+          <div class="panel-head"><span class="dot"></span> SPRINT TIMELINE</div>
+          <div style="padding: 20px;">
+            <div style="display:grid; grid-template-columns: 60px 1fr 60px; row-gap: 14px; column-gap:12px; font-family: var(--mono); font-size: 11px; align-items:center;">
+              <span style="color:var(--text-mute);">WK 1–2</span>
+              <div style="height:6px; background: linear-gradient(90deg, var(--accent), var(--accent) 30%, var(--border) 30%);"></div>
+              <span style="color:var(--text-dim);">SCOPE</span>
+
+              <span style="color:var(--text-mute);">WK 3–5</span>
+              <div style="height:6px; background: linear-gradient(90deg, var(--border) 20%, var(--accent) 20%, var(--accent) 80%, var(--border) 80%);"></div>
+              <span style="color:var(--text-dim);">BUILD</span>
+
+              <span style="color:var(--text-mute);">WK 6–8</span>
+              <div style="height:6px; background: linear-gradient(90deg, var(--border) 50%, var(--accent) 50%);"></div>
+              <span style="color:var(--text-dim);">POLISH</span>
+
+              <span style="color:var(--text-mute);">WK 9</span>
+              <div style="height:6px; background: linear-gradient(90deg, var(--border) 80%, var(--accent) 80%);"></div>
+              <span style="color:var(--accent);">SHIP →</span>
+            </div>
+          </div>
+        </div>
+        <div class="meta-list">
+          <div><div class="k">TIMELINE</div><div class="v">6–10 wks</div></div>
+          <div><div class="k">FROM</div><div class="v">$48k</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== APPS ===== -->
+    <div class="svc-row" id="apps">
+      <div class="col-1">
+        <span class="ix">/04 — WEB & APP DEV</span>
+        <h2 style="margin-top:14px;">AI web &amp;<br/>app dev</h2>
+        <p class="body-sm">AI-native applications, production grade.</p>
+      </div>
+      <div class="col-2">
+        <p class="body">Web and mobile applications where AI is core, not bolted on. We build with patterns that respect how language models actually behave — streaming, partial states, graceful failure, optimistic UI.</p>
+        <h3 style="margin-top: 28px;">Stacks we live in</h3>
+        <div class="stack-grid">
+          <div class="stack-cell">NEXT.JS</div>
+          <div class="stack-cell">REMIX</div>
+          <div class="stack-cell">REACT NATIVE</div>
+          <div class="stack-cell">SWIFT</div>
+          <div class="stack-cell">FASTAPI</div>
+          <div class="stack-cell">GO</div>
+          <div class="stack-cell">POSTGRES</div>
+          <div class="stack-cell">PINECONE</div>
+          <div class="stack-cell">QDRANT</div>
+          <div class="stack-cell">TURBOPUFFER</div>
+          <div class="stack-cell">TEMPORAL</div>
+          <div class="stack-cell">INNGEST</div>
+        </div>
+      </div>
+      <div class="col-3">
+        <div class="panel" style="padding:0;">
+          <div class="panel-head"><span class="dot"></span> ARCHITECTURE</div>
+          <div style="padding:24px;">
+            <svg viewBox="0 0 320 240" width="100%">
+              <g fill="none" stroke="#2a2823" stroke-width="0.6">
+                <rect x="20" y="20" width="280" height="40"/>
+                <rect x="20" y="80" width="130" height="40"/>
+                <rect x="170" y="80" width="130" height="40"/>
+                <rect x="20" y="140" width="60" height="40"/>
+                <rect x="100" y="140" width="60" height="40"/>
+                <rect x="180" y="140" width="60" height="40"/>
+                <rect x="20" y="200" width="280" height="20"/>
+              </g>
+              <g stroke="#f0ebe1" stroke-width="1" fill="none">
+                <path d="M 160 60 L 160 80"/>
+                <path d="M 85 120 L 85 140"/>
+                <path d="M 130 120 L 130 140"/>
+                <path d="M 210 120 L 210 140"/>
+                <path d="M 160 180 L 160 200"/>
+              </g>
+              <g fill="#ff5b1f">
+                <circle cx="160" cy="40" r="3"/>
+                <circle cx="50" cy="220" r="3"/>
+                <circle cx="160" cy="220" r="3"/>
+                <circle cx="270" cy="220" r="3"/>
+              </g>
+              <text x="160" y="44" fill="#f0ebe1" font-family="JetBrains Mono" font-size="9" text-anchor="middle">EDGE / STREAMING UI</text>
+              <text x="85" y="103" fill="#f0ebe1" font-family="JetBrains Mono" font-size="9" text-anchor="middle">AGENT RUNTIME</text>
+              <text x="235" y="103" fill="#f0ebe1" font-family="JetBrains Mono" font-size="9" text-anchor="middle">RAG + RETRIEVAL</text>
+              <text x="50" y="163" fill="#5a554d" font-family="JetBrains Mono" font-size="8" text-anchor="middle">QUEUE</text>
+              <text x="130" y="163" fill="#5a554d" font-family="JetBrains Mono" font-size="8" text-anchor="middle">VECTOR</text>
+              <text x="210" y="163" fill="#5a554d" font-family="JetBrains Mono" font-size="8" text-anchor="middle">EVAL</text>
+              <text x="160" y="213" fill="#5a554d" font-family="JetBrains Mono" font-size="8" text-anchor="middle">OBSERVABILITY (TRACES · METRICS · LOGS)</text>
+            </svg>
+          </div>
+        </div>
+        <div class="meta-list">
+          <div><div class="k">TIMELINE</div><div class="v">4–12 wks</div></div>
+          <div><div class="k">FROM</div><div class="v">$32k</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== AEO / GEO ===== -->
+    <div class="svc-row" id="aeo">
+      <div class="col-1">
+        <span class="ix">/05 — AEO & GEO</span>
+        <h2 style="margin-top:14px;">AEO<br/>&amp; GEO</h2>
+        <p class="body-sm">Get cited by ChatGPT, Perplexity, Gemini.</p>
+      </div>
+      <div class="col-2">
+        <p class="body">Answer Engine Optimization and Generative Engine Optimization. SEO is no longer a complete strategy — your customers are getting answers from LLMs. We make sure those answers point at you.</p>
+        <h3 style="margin-top: 28px;">What we ship</h3>
+        <ul class="deliverables">
+          <li>Citation audit across major LLM surfaces</li>
+          <li>Schema, entity & knowledge-graph optimization</li>
+          <li>Structured content rewrites for retrieval</li>
+          <li>Brand-mention monitoring across AI surfaces</li>
+          <li>Reddit + forum signal strategy</li>
+          <li>Monthly citation reporting & iteration</li>
+        </ul>
+      </div>
+      <div class="col-3">
+        <div class="panel" style="padding:0;">
+          <div class="panel-head"><span class="dot"></span> CITATION INDEX · LAST 90D</div>
+          <div style="padding: 24px;">
+            <div style="display:grid; grid-template-columns: 80px 1fr 50px; row-gap: 16px; align-items:center; font-family: var(--mono); font-size: 11px;">
+              <span>CHATGPT</span>
+              <div style="height:8px; background: var(--border); position:relative;"><div style="position:absolute; inset:0 22% 0 0; background: var(--accent);"></div></div>
+              <span style="text-align:right; color:var(--accent);">+78%</span>
+
+              <span>PERPLEXITY</span>
+              <div style="height:8px; background: var(--border); position:relative;"><div style="position:absolute; inset:0 38% 0 0; background: var(--accent);"></div></div>
+              <span style="text-align:right; color:var(--accent);">+62%</span>
+
+              <span>GEMINI</span>
+              <div style="height:8px; background: var(--border); position:relative;"><div style="position:absolute; inset:0 55% 0 0; background: var(--accent);"></div></div>
+              <span style="text-align:right; color:var(--accent);">+45%</span>
+
+              <span>CLAUDE</span>
+              <div style="height:8px; background: var(--border); position:relative;"><div style="position:absolute; inset:0 30% 0 0; background: var(--accent);"></div></div>
+              <span style="text-align:right; color:var(--accent);">+70%</span>
+
+              <span>COPILOT</span>
+              <div style="height:8px; background: var(--border); position:relative;"><div style="position:absolute; inset:0 65% 0 0; background: var(--accent);"></div></div>
+              <span style="text-align:right; color:var(--accent);">+35%</span>
+            </div>
+          </div>
+        </div>
+        <div class="meta-list">
+          <div><div class="k">CYCLE</div><div class="v">Monthly</div></div>
+          <div><div class="k">FROM</div><div class="v">$6k/mo</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div id="ab-foot"></div>
+
+<script src="assets/partials.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pricing — agentbuilders</title>
+<link rel="stylesheet" href="assets/site.css" />
+<style>
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--border);
+    margin-top: 32px;
+  }
+  .tier {
+    padding: 36px 32px;
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    min-height: 640px;
+    background: var(--bg-2);
+  }
+  .tier:last-child { border-right: 0; }
+  .tier.featured { background: var(--panel); position: relative; }
+  .tier.featured::before {
+    content: 'MOST POPULAR'; position: absolute; top: -1px; left: -1px; right: -1px;
+    background: var(--accent); color: var(--bg);
+    padding: 8px 16px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-align: center;
+  }
+  .tier.featured { padding-top: 60px; }
+  .tier .name {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase;
+  }
+  .tier h2 {
+    font-family: var(--serif); font-size: 44px; line-height: 1; margin-top: 12px; letter-spacing: -0.01em;
+  }
+  .tier .price {
+    font-family: var(--serif); font-size: 56px; line-height: 1; margin-top: 32px;
+  }
+  .tier .price small { font-family: var(--mono); font-size: 12px; color: var(--text-mute); display: block; margin-top: 8px; letter-spacing: 0.1em; }
+  .tier p.desc { font-size: 14px; line-height: 1.6; color: var(--text-dim); margin-top: 18px; }
+  .tier ul { list-style: none; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); flex: 1; }
+  .tier ul li {
+    padding: 10px 0; font-size: 13px; line-height: 1.5; color: var(--text-dim);
+    display: grid; grid-template-columns: 16px 1fr; gap: 10px;
+  }
+  .tier ul li::before { content: '✓'; color: var(--accent); font-family: var(--mono); }
+  .tier .btn { margin-top: 24px; }
+
+  /* Comparison */
+  .cmp {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    margin-top: 32px;
+  }
+  .cmp th, .cmp td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    text-align: left;
+    font-size: 13px;
+  }
+  .cmp th {
+    background: var(--panel);
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text);
+  }
+  .cmp td.feat { font-family: var(--mono); font-size: 12px; color: var(--text-dim); }
+  .cmp td.yes { color: var(--accent); font-family: var(--mono); }
+  .cmp td.no { color: var(--text-mute); font-family: var(--mono); }
+  .cmp tr:last-child td { border-bottom: 0; }
+  .cmp th:last-child, .cmp td:last-child { border-right: 0; }
+
+  .faq {
+    border-top: 1px solid var(--border);
+  }
+  .faq details {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+  }
+  .faq summary {
+    font-family: var(--serif); font-size: 26px; cursor: pointer;
+    list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+    letter-spacing: -0.01em;
+  }
+  .faq summary::after { content: '+'; color: var(--accent); font-family: var(--mono); font-size: 24px; }
+  .faq details[open] summary::after { content: '−'; }
+  .faq details p { color: var(--text-dim); margin-top: 16px; line-height: 1.6; max-width: 70ch; }
+
+  @media (max-width: 1000px) {
+    .price-grid { grid-template-columns: 1fr; }
+    .tier { border-right: 0; border-bottom: 1px solid var(--border); min-height: auto; }
+    .cmp { font-size: 12px; }
+  }
+</style>
+</head>
+<body data-ab-page="pricing">
+
+<div id="ab-nav"></div>
+
+<section class="page-intro">
+  <div class="container-wide">
+    <div class="page-intro-grid">
+      <div>
+        <span class="label">PRICING</span>
+        <h1 class="h-display" style="margin-top:18px; max-width:14ch;">Plain prices.<br/>Real outcomes.</h1>
+      </div>
+      <div>
+        <p class="body-lg">Three engagement shapes — fixed-scope sprints, MVP builds, and ongoing partnerships. No hourly games. No surprises. If we underestimate, that's on us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad-sm">
+  <div class="container-wide">
+    <div class="price-grid">
+      <!-- TIER 1 -->
+      <div class="tier">
+        <span class="name">/01 — SPRINT</span>
+        <h2>Focused build.</h2>
+        <p class="desc">A single agent or automation, scoped tight, shipped fast. Best for teams with a clear bottleneck and a willing operator.</p>
+        <div class="price">$12k<small>FROM · 2–4 WEEK FIXED SCOPE</small></div>
+        <ul>
+          <li>One agent or automation, end-to-end</li>
+          <li>1 senior engineer, 1 PM, fractional design</li>
+          <li>Eval suite + telemetry from day one</li>
+          <li>Deploy to your infra, your repo</li>
+          <li>2 weeks of post-launch support</li>
+          <li>Fixed price — overruns are on us</li>
+        </ul>
+        <a class="btn" href="contact.html">START A SPRINT →</a>
+      </div>
+
+      <!-- TIER 2 (FEATURED) -->
+      <div class="tier featured">
+        <span class="name">/02 — MVP</span>
+        <h2>From zero to live.</h2>
+        <p class="desc">A full AI product built and shipped in a single 6–10 week engagement. Architecture, model selection, infra, UI — everything to launch.</p>
+        <div class="price">$48k<small>FROM · 6–10 WEEK FIXED SCOPE</small></div>
+        <ul>
+          <li>Full product, not a prototype</li>
+          <li>2 senior engineers + design + PM</li>
+          <li>Auth, billing, admin, observability</li>
+          <li>Eval harness + monitoring</li>
+          <li>30-day post-launch warranty</li>
+          <li>Architecture handoff doc</li>
+          <li>First-month retainer included</li>
+        </ul>
+        <a class="btn btn-accent" href="contact.html">START AN MVP →</a>
+      </div>
+
+      <!-- TIER 3 -->
+      <div class="tier">
+        <span class="name">/03 — PARTNER</span>
+        <h2>Embedded team.</h2>
+        <p class="desc">An ongoing partnership. We act as your AI engineering function — strategy, building, operating. Best for teams shipping multiple AI products.</p>
+        <div class="price">$24k/mo<small>FROM · 6-MONTH MIN · ROLLING</small></div>
+        <ul>
+          <li>Dedicated 2-person pod, embedded</li>
+          <li>Roadmap planning + quarterly OKRs</li>
+          <li>Up to 2 production systems live + maintained</li>
+          <li>24/7 monitoring & on-call rotation</li>
+          <li>Monthly eval reports + model upgrades</li>
+          <li>Direct Slack access to the team</li>
+        </ul>
+        <a class="btn" href="contact.html">PARTNER WITH US →</a>
+      </div>
+    </div>
+
+    <p class="mono dim" style="text-align:center; font-size:11px; letter-spacing:0.14em; margin-top: 24px;">
+      AEO / GEO RETAINERS START AT $6K/MO · CUSTOM ENGAGEMENTS ON REQUEST
+    </p>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section-pad">
+  <div class="container-wide">
+    <span class="label">COMPARE</span>
+    <h2 class="h-1" style="margin-top:18px;">What's included.</h2>
+
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th style="width: 38%;">CAPABILITY</th>
+          <th>SPRINT</th>
+          <th>MVP</th>
+          <th>PARTNER</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="feat">Architecture & system design</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td class="feat">Eval suite v1</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td class="feat">Production deploy to your infra</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td class="feat">Auth, billing, admin tools</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td class="feat">Streaming UI patterns</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td class="feat">24/7 monitoring & on-call</td><td class="no">—</td><td class="no">30-day</td><td class="yes">✓</td></tr>
+        <tr><td class="feat">Eval iteration each month</td><td class="no">—</td><td class="no">first month</td><td class="yes">✓</td></tr>
+        <tr><td class="feat">Roadmap + quarterly OKRs</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+        <tr><td class="feat">Direct Slack access to team</td><td class="no">async</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td class="feat">Code in your repo, your IP</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-pad" style="border-top:1px solid var(--border);">
+  <div class="container-wide">
+    <div style="display:grid; grid-template-columns: 1fr 1.4fr; gap: 64px;">
+      <div>
+        <span class="label">QUESTIONS</span>
+        <h2 class="h-1" style="margin-top:18px;">Frequently<br/>asked.</h2>
+        <p class="body" style="margin-top:24px;">Couldn't find what you needed? <a href="contact.html" style="color:var(--accent); border-bottom: 1px solid var(--accent);">Just ask.</a></p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Do you do hourly billing?</summary>
+          <p>No. Every engagement is fixed-scope and fixed-price. You know what you're paying and what you're getting before we start. If we go over, that's on us — we have skin in the game on accurate scoping.</p>
+        </details>
+        <details>
+          <summary>What if my project doesn't fit a tier?</summary>
+          <p>About a third of our engagements are custom. Send us a brief and we'll come back with a fixed-price proposal in 3–5 days, or tell you we're not the right fit and refer you to someone who is.</p>
+        </details>
+        <details>
+          <summary>Who owns the code and IP?</summary>
+          <p>You do. Code lives in your repo from commit one. No black boxes, no proprietary platforms, no escrow. If you want to take it in-house tomorrow, you can.</p>
+        </details>
+        <details>
+          <summary>What does a Sprint actually look like?</summary>
+          <p>Week 1: scope and design. Week 2: build, daily standup. Week 3: ship to staging, hardening. Week 4: production, monitoring, handoff. You see working software in week 2 — every Friday demo.</p>
+        </details>
+        <details>
+          <summary>How fast can you start?</summary>
+          <p>Two to three weeks usually. We take on 6–8 new engagements per quarter to keep quality high — book a scoping call to lock a slot.</p>
+        </details>
+        <details>
+          <summary>Do you sign DPAs / BAAs / NDAs?</summary>
+          <p>All three. We're SOC2-aligned, work with HIPAA-bound healthcare clients, and have standard templates ready. Custom paper welcome.</p>
+        </details>
+        <details>
+          <summary>What happens after launch?</summary>
+          <p>Sprint and MVP both include warranty windows. After that you can take it in-house, hire us as Partner, or just stay in touch — we'll always answer questions about what we built.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="ab-foot"></div>
+<script src="assets/partials.js"></script>
+</body>
+</html>
